@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== SHARED BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* ===== BENTO THEME (root default) ===== */
+:root {
+  --bg: #FAF9F6;
+  --card: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #6B6B6B;
+  --accent: #C05A3C;
+  --accent-light: #C05A3C12;
+  --border: #E8E5E0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== TERMINALMIX THEME (scoped) ===== */
+.terminalmix-theme {
+  --bg: #0A0A0A;
+  --bg-secondary: #111111;
+  --bg-code: #0D1117;
+  --text-primary: #E0E0E0;
+  --text-secondary: #888888;
+  --text-comment: #6A737D;
+  --accent: #FFD600;
+  --accent-dim: #FFD60022;
+  --border: #333333;
+  --green: #00FF41;
+  --blue: #58A6FF;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  min-height: 100vh;
+}
+
+/* terminalmix light mode */
+.light .terminalmix-theme {
+  --bg: #FAF8F5;
+  --bg-secondary: #F0EDE8;
+  --bg-code: #EDF2F7;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A5568;
+  --text-comment: #6B7280;
+  --accent: #1B3A5C;
+  --accent-dim: #1B3A5C18;
+  --border: #1A1A1A;
+  --green: #1A5C2E;
+  --blue: #2563EB;
+}
+
+/* kill border-radius inside terminalmix only */
+.terminalmix-theme *,
+.terminalmix-theme *::before,
+.terminalmix-theme *::after {
+  border-radius: 0 !important;
+}
+
+.terminalmix-theme a {
+  color: var(--accent);
+}
+
+.terminalmix-theme a:hover {
+  text-decoration: underline;
+}
+
+.terminalmix-theme ::selection {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+/* blink animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* brutalist hover (terminalmix) */
+.brutalist-hover {
+  transition: none;
+}
+
+.brutalist-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 0 var(--accent);
+}
+
+.shadow-brutal {
+  box-shadow: 6px 6px 0 0 var(--accent);
+}
+
+.shadow-brutal-sm {
+  box-shadow: 4px 4px 0 0 var(--border);
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink {
+    animation: none;
+    opacity: 1;
+  }
+  .brutalist-hover:hover {
+    transform: none;
+  }
+}

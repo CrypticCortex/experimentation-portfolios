@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* dark mode (default) -- construction site at night */
+:root {
+  --bg: #0A0A0A;
+  --bg-secondary: #111111;
+  --bg-code: #0D1117;
+  --text-primary: #E0E0E0;
+  --text-secondary: #888888;
+  --text-comment: #6A737D;
+  --accent: #FFD600;
+  --accent-dim: #FFD60022;
+  --border: #333333;
+  --green: #00FF41;
+  --blue: #58A6FF;
+}
+
+/* light mode -- blueprint on concrete */
+.light {
+  --bg: #F5F5F0;
+  --bg-secondary: #EAEAE5;
+  --bg-code: #E8E8E3;
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --text-comment: #999999;
+  --accent: #C5A800;
+  --accent-dim: #FFD60022;
+  --border: #1A1A1A;
+  --green: #006B2B;
+  --blue: #0550AE;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* kill all border-radius globally */
+*, *::before, *::after {
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #0A0A0A;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* blink animation for cursor and [Underway] tags */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* brutalist hover: shift and shadow grow */
+.brutalist-hover {
+  transition: none;
+}
+
+.brutalist-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 0 var(--accent);
+}
+
+/* hard shadows */
+.shadow-brutal {
+  box-shadow: 6px 6px 0 0 var(--accent);
+}
+
+.shadow-brutal-sm {
+  box-shadow: 4px 4px 0 0 var(--border);
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-comment);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink {
+    animation: none;
+    opacity: 1;
+  }
+  .brutalist-hover:hover {
+    transform: none;
+  }
+}
